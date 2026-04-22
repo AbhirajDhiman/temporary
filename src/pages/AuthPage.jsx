@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 
 const CRIMSON = "#ED2553";
-const ROLL_NUMBER = "M18070814";
-const DEMO_PASSWORD = "Bearcat@123";
+const ROLL_NUMBER = "Pruthisr0715";
+const DEMO_PASSWORD = "jaisairam@15";
+const REGISTER_EMAIL_DOMAIN = "@uofcincinnati.com";
 
 const GLOBAL_STYLES = `
   @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
@@ -24,6 +25,9 @@ export default function AuthPage({ onLogin }) {
   const [regUser, setRegUser] = useState("");
   const [regPass, setRegPass] = useState("");
   const [regPassRep, setRegPassRep] = useState("");
+  const [showLoginPass, setShowLoginPass] = useState(false);
+  const [showRegPass, setShowRegPass] = useState(false);
+  const [showRegPassRep, setShowRegPassRep] = useState(false);
   const [focused, setFocused] = useState({});
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -52,7 +56,7 @@ export default function AuthPage({ onLogin }) {
     }
 
     if (normalizedUser !== ROLL_NUMBER || loginPass !== DEMO_PASSWORD) {
-      setError("Only the sample roll number and password can sign in.");
+      setError("Only Authorized roll number and password can sign in.");
       return;
     }
 
@@ -63,7 +67,24 @@ export default function AuthPage({ onLogin }) {
   const handleRegisterSubmit = (event) => {
     event.preventDefault();
     setError("");
-    setSuccess("Registration is preview-only. Use the login sample credentials.");
+
+    const email = regUser.trim().toLowerCase();
+    if (!email || !regPass || !regPassRep) {
+      setError("All register fields are required.");
+      return;
+    }
+
+    if (!email.endsWith(REGISTER_EMAIL_DOMAIN)) {
+      setError(`Register email must end with ${REGISTER_EMAIL_DOMAIN}.`);
+      return;
+    }
+
+    if (regPass !== regPassRep) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setSuccess("Email accepted. Use the login sample credentials to sign in.");
   };
 
   const lifted = (id, value) => focused[id] || value.length > 0;
@@ -120,14 +141,17 @@ export default function AuthPage({ onLogin }) {
                   <FloatingInput
                     id="pass"
                     label="Password"
-                    type="password"
+                    type={showLoginPass ? "text" : "password"}
                     value={loginPass}
                     onChange={setLoginPass}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
                     isFocused={!!focused.pass}
                     spinColor={CRIMSON}
-                    placeholder="enter a pass"
+                    placeholder="Enter password"
+                    canTogglePassword
+                    isPasswordVisible={showLoginPass}
+                    onTogglePassword={() => setShowLoginPass((prev) => !prev)}
                   />
 
                   <div className="mx-auto mt-8 h-[68px] w-[60%] min-w-[180px]">
@@ -163,7 +187,7 @@ export default function AuthPage({ onLogin }) {
                 <form onSubmit={handleRegisterSubmit} className="mt-2">
                   <FloatingInput
                     id="regu"
-                    label="Username"
+                    label="Email"
                     type="text"
                     value={regUser}
                     onChange={setRegUser}
@@ -172,12 +196,13 @@ export default function AuthPage({ onLogin }) {
                     isFocused={!!focused.regu}
                     spinColor="#fff"
                     white
+                    placeholder={`name${REGISTER_EMAIL_DOMAIN}`}
                   />
 
                   <FloatingInput
                     id="regp"
                     label="Password"
-                    type="password"
+                    type={showRegPass ? "text" : "password"}
                     value={regPass}
                     onChange={setRegPass}
                     onFocus={handleFocus}
@@ -185,12 +210,15 @@ export default function AuthPage({ onLogin }) {
                     isFocused={!!focused.regp}
                     spinColor="#fff"
                     white
+                    canTogglePassword
+                    isPasswordVisible={showRegPass}
+                    onTogglePassword={() => setShowRegPass((prev) => !prev)}
                   />
 
                   <FloatingInput
                     id="rep2"
                     label="Repeat Password"
-                    type="password"
+                    type={showRegPassRep ? "text" : "password"}
                     value={regPassRep}
                     onChange={setRegPassRep}
                     onFocus={handleFocus}
@@ -198,22 +226,25 @@ export default function AuthPage({ onLogin }) {
                     isFocused={!!focused.rep2}
                     spinColor="#fff"
                     white
+                    canTogglePassword
+                    isPasswordVisible={showRegPassRep}
+                    onTogglePassword={() => setShowRegPassRep((prev) => !prev)}
                   />
 
                   <div className="mt-8 h-[68px]">
                     <RippleButton
                       type="submit"
                       label="NEXT"
-                      borderColor="rgba(255,255,255,0.4)"
-                      labelColor={CRIMSON}
+                      borderColor="rgba(255,255,255,0.65)"
+                      labelColor="#ffffff"
                       rippleColor="rgba(255,255,255,0.9)"
                     />
                   </div>
                 </form>
 
-                <p className="mt-4 text-sm text-white/90">
+                {/* <p className="mt-4 text-sm text-white/90">
                   Registration is a visual preview. Use the login sample credentials.
-                </p>
+                </p> */}
 
                 {error ? <p className="mt-3 text-sm text-white">{error}</p> : null}
                 {success ? <p className="mt-3 text-sm text-white">{success}</p> : null}
@@ -255,6 +286,9 @@ function FloatingInput({
   spinColor,
   white,
   placeholder,
+  canTogglePassword,
+  isPasswordVisible,
+  onTogglePassword,
 }) {
   const raised = isFocused || value.length > 0;
 
@@ -288,6 +322,7 @@ function FloatingInput({
         onBlur={() => onBlur(id, value)}
         className="absolute bottom-0 left-0 z-[5] h-[44px] w-full border-0 bg-transparent outline-none"
         style={{
+          paddingRight: canTogglePassword ? 42 : 0,
           fontFamily: "'Roboto',sans-serif",
           fontSize: 20,
           fontWeight: 300,
@@ -295,13 +330,34 @@ function FloatingInput({
           caretColor: spinColor,
         }}
       />
+
+      {canTogglePassword ? (
+        <button
+          type="button"
+          onClick={onTogglePassword}
+          className="absolute right-0 top-[20px] z-[6] inline-flex h-6 w-8 items-center justify-center"
+          aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+        >
+          <EyeIcon color={white ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.6)"} crossed={!isPasswordVisible} />
+        </button>
+      ) : null}
     </div>
+  );
+}
+
+function EyeIcon({ color, crossed }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M1.5 12C3.6 7.8 7.3 5.5 12 5.5C16.7 5.5 20.4 7.8 22.5 12C20.4 16.2 16.7 18.5 12 18.5C7.3 18.5 3.6 16.2 1.5 12Z" stroke={color} strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.2" stroke={color} strokeWidth="1.8" />
+      {crossed ? <path d="M4 20L20 4" stroke={color} strokeWidth="1.8" /> : null}
+    </svg>
   );
 }
 
 function RippleButton({ type = "button", label, borderColor, labelColor, rippleColor }) {
   const [ripples, setRipples] = useState([]);
-  const [active, setActive] = useState(false);
+  const [pressed, setPressed] = useState(false);
 
   const handleClick = (event) => {
     const button = event.currentTarget;
@@ -309,11 +365,11 @@ function RippleButton({ type = "button", label, borderColor, labelColor, rippleC
     const id = Date.now();
 
     setRipples((prev) => [...prev, { id, x: event.clientX - rect.left, y: event.clientY - rect.top }]);
-    setActive(true);
+    setPressed(true);
 
     window.setTimeout(() => {
       setRipples((prev) => prev.filter((ripple) => ripple.id !== id));
-      setActive(false);
+      setPressed(false);
     }, 600);
   };
 
@@ -321,8 +377,12 @@ function RippleButton({ type = "button", label, borderColor, labelColor, rippleC
     <button
       type={type}
       onClick={handleClick}
-      className="relative h-full w-full overflow-hidden rounded-[4px] border-[3px] bg-transparent font-black tracking-[2px] transition-colors duration-300"
-      style={{ borderColor: active ? "transparent" : borderColor, color: labelColor }}
+      className="relative h-full w-full overflow-hidden rounded-[4px] border-[3px] bg-transparent font-black tracking-[2px] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-[1px] active:scale-[0.98]"
+      style={{
+        borderColor,
+        color: labelColor,
+        boxShadow: pressed ? "0 0 0 0 rgba(0,0,0,0)" : "none",
+      }}
     >
       {ripples.map((ripple) => (
         <span
@@ -341,14 +401,9 @@ function RippleButton({ type = "button", label, borderColor, labelColor, rippleC
         />
       ))}
 
-      <span className={`relative z-[2] transition-opacity duration-200 ${active ? "opacity-0" : "opacity-100"}`}>
+      <span className="relative z-[2] opacity-100 transition-opacity duration-200">
         {label}
       </span>
-      {active ? (
-        <span className="absolute inset-0 z-[3] flex items-center justify-center text-[22px]" style={{ color: labelColor }}>
-          ✓
-        </span>
-      ) : null}
     </button>
   );
 }
