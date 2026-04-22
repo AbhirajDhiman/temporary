@@ -2,9 +2,13 @@ import { useState } from "react";
 import Dashboard from "./pages/Dashboard";
 import Grades from "./pages/Grades";
 import Courses from "./pages/Courses";
+import BearcatBio from "./pages/BearcatBio";
+import Finances from "./pages/Finances";
 
 const PAGE_MAP = {
   Dashboard: Dashboard,
+  "Bearcat Bio": BearcatBio,
+  Finances: Finances,
   Grades: Grades,
   Courses: Courses,
 };

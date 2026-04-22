@@ -5,38 +5,27 @@ import PageShell from "./PageShell";
    DATA
 ══════════════════════════════════════════════ */
 const TASKS = [
-  { due: "Due 8/17/2026", name: "Review Your Housing Information" },
-  { due: "Due 5/1/2026",  name: "Request a Housing Exemption" },
-  { due: "Due 5/15/2026", name: "Math Placement" },
-  { due: "Due 5/15/2026", name: "Placement Self-Assessment" },
-  { due: "Due 5/15/2026", name: "Pre-enrollment Questionnaire" },
-  { due: "Due 5/4/2026",  name: "International Pre-Orientation" },
-  { due: "Due 7/13/2026", name: "In Person Bearcats Bound Orientation" },
-  { due: "Due 7/1/2026",  name: "Submit Picture for Student ID" },
+  { due: "Due 5/10/2026", name: "Register for Classes(Summer Semester 2026)" },
+  { due: "Due 5/15/2026",  name: "Pay Your Due" },
+  { due: "Due 8/1/2026", name: "International Student Health Insurance" },
+  { due: "Due 5/2/2026", name: "Presentation: Marketing" },
   { due: "Due 8/1/2026",  name: "Review Your Bearcat Bio" },
-  { due: "Due 5/15/2026", name: "Your UC Mindset" },
 ];
 
 const FINANCES = [
-  { amount: "$15,055.00", label: "Estimated Semester Tuition and Fees" },
+  { amount: "$17,055.00", label: "Estimated Semester Tuition and Fees" },
   { amount: "$500.00",    label: "Estimated Semester Program Fee" },
-  { amount: "$4,499.00",  label: "Estimated Semester On Campus Housing" },
-  { amount: "$2,760.00",  label: "Estimated Semester On Campus Food" },
+  { amount: "$6,500.00",  label: "Due" },
 ];
 
-const NAV_LINKS = ["Dashboard", "Bearcat Bio", "Tasks", "Grades", "Program Resources"];
+const NAV_LINKS = ["Dashboard", "Bearcat Bio", "Tasks", "Grades"];
 
 const SIDE_NAV = [
   { icon: "fa-th-large",       label: "Dashboard" },
   { icon: "fa-id-card",        label: "Bearcat Bio" },
-  { icon: "fa-tasks",          label: "Tasks" },
   { icon: "fa-dollar-sign",    label: "Finances" },
   { icon: "fa-book-open",      label: "Courses" },
   { icon: "fa-chart-bar",      label: "Grades" },
-  { icon: "fa-tools",          label: "Student Tools" },
-  { icon: "fa-calendar",       label: "Calendar" },
-  { icon: "fa-map-marker-alt", label: "Maps & Directions" },
-  { icon: "fa-user-friends",   label: "Delegated Access" },
 ];
 
 /* ══════════════════════════════════════════════
@@ -52,13 +41,10 @@ function TopBar() {
         <div className="w-[30px] h-[30px] bg-[#C8102E] rounded flex items-center justify-center text-white text-sm font-bold">
           ✥
         </div>
-        <i className="fa fa-home text-gray-400 text-base" />
+        
         <span className="text-[15px] font-semibold tracking-wide">Bearcat Portal</span>
       </div>
-      <div className="flex items-center gap-3.5">
-        <i className="fa fa-user-circle text-gray-400 text-lg cursor-pointer hover:text-white transition-colors" />
-        <i className="fa fa-bars text-gray-400 text-lg cursor-pointer hover:text-white transition-colors" />
-      </div>
+    
     </header>
   );
 }
@@ -71,7 +57,7 @@ function SuccessBanner({ onClose, visible }) {
       <span className="bg-white text-[#C8102E] rounded-full w-5 h-5 flex items-center justify-center text-[11px] flex-shrink-0">
         <i className="fa fa-check" />
       </span>
-      <span>You have successfully signed in to University of Cincinnati as Keshav Sharma.</span>
+      <span>You have successfully signed in to University of Cincinnati as Sakshar Pruthi.</span>
       <button
         onClick={onClose}
         className="ml-auto bg-transparent border-none text-white opacity-80 hover:opacity-100 text-sm cursor-pointer"
@@ -86,7 +72,7 @@ function SuccessBanner({ onClose, visible }) {
 function SecondaryNav({ activeNav, setActiveNav }) {
   return (
     <nav className="flex items-center bg-[#C8102E] text-white h-[42px] px-4 gap-8">
-      <span className="text-[13px] font-semibold whitespace-nowrap">Welcome Keshav Sharma!</span>
+      <span className="text-[13px] font-semibold whitespace-nowrap">Welcome Sakshar Pruthi!</span>
 
       <ul className="flex flex-1 gap-0.5">
         {NAV_LINKS.map((link) => (
@@ -105,11 +91,7 @@ function SecondaryNav({ activeNav, setActiveNav }) {
         ))}
       </ul>
 
-      <div className="flex items-center gap-3.5 text-white/85">
-        {["fa-envelope", "fa-shield-alt", "fa-comment", "fa-book", "fa-bell"].map((ic) => (
-          <i key={ic} className={`fa ${ic} text-base cursor-pointer hover:text-white`} />
-        ))}
-      </div>
+
     </nav>
   );
 }
@@ -126,10 +108,9 @@ function Sidebar({ activeNav, setActiveNav }) {
           </div>
         </div>
         <div className="flex flex-col gap-0.5">
-          <p className="text-[13px] font-semibold">Keshav Sharma</p>
-          <p className="text-[12px] text-gray-500">UCID: M18070859</p>
-          <p className="text-[12px] text-gray-500">Sex: <em>Not Specified</em></p>
-          <a href="#" className="text-[#C8102E] text-[12px] mt-1 hover:underline">More Details</a>
+          <p className="text-[13px] font-semibold">Sakshar Pruthi</p>
+          <p className="text-[12px] text-gray-500">UCID: M18070814</p>
+          <p className="text-[12px] text-gray-500">Sex: <em>Male</em></p>
         </div>
       </div>
 
@@ -165,33 +146,21 @@ function TasksCard() {
 
       <div className="flex items-center justify-between mt-2.5 mb-3">
         <span className="text-[22px] font-bold text-gray-900">{TASKS.length} Open</span>
-        <div className="w-[42px] h-[42px] bg-[#2ecc71] rounded-full flex items-center justify-center text-white text-lg">
-          <i className="fa fa-list-check" />
-        </div>
       </div>
 
       <ul className="flex flex-col">
         {TASKS.map((task, i) => (
           <li
             key={i}
-            onClick={() => alert(`Opening task: "${task.name}"`)}
             className="flex items-center justify-between border-t border-gray-100 py-2 cursor-pointer hover:bg-[#fdf6f7] rounded transition-colors"
           >
             <div className="flex flex-col gap-0.5">
               <span className="text-[11.5px] text-gray-500">{task.due}</span>
               <span className="text-[13px] text-[#C8102E] font-medium hover:underline">{task.name}</span>
             </div>
-            <i className="fa fa-chevron-right text-gray-400 text-[13px] flex-shrink-0" />
           </li>
         ))}
       </ul>
-
-      <button
-        onClick={() => alert("Viewing all tasks…")}
-        className="mt-3.5 px-4 py-1.5 border border-gray-300 rounded text-[13px] text-gray-800 bg-white hover:bg-gray-100 transition-colors cursor-pointer"
-      >
-        View All Tasks
-      </button>
     </section>
   );
 }
@@ -205,20 +174,9 @@ function FinancesCard() {
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-[15px] font-semibold text-gray-900">My Finances</h2>
-        <select
-          value={semester}
-          onChange={(e) => setSemester(e.target.value)}
-          className="border border-gray-300 rounded px-2 py-1 text-[12px] text-gray-500 bg-white cursor-pointer"
-        >
-          <option>Fall Semester 2026</option>
-          <option>Spring Semester 2026</option>
-        </select>
       </div>
 
       {/* Dollar icon */}
-      <div className="absolute top-[18px] right-5 w-[42px] h-[42px] bg-[#e97b2b] rounded-full flex items-center justify-center text-white text-lg">
-        <i className="fa fa-dollar-sign" />
-      </div>
 
       {/* Finance items */}
       <div className="flex flex-col gap-2 mt-1">
@@ -231,17 +189,6 @@ function FinancesCard() {
       </div>
 
       {/* Action buttons */}
-      <div className="flex flex-wrap gap-2.5 mt-4">
-        {["View Itemized Bill", "View Financial Aid", "Scholarship Search"].map((label) => (
-          <button
-            key={label}
-            onClick={() => alert(`Action: "${label}"`)}
-            className="bg-[#C8102E] hover:bg-[#9e0b23] text-white border-none rounded px-3.5 py-1.5 text-[13px] transition-colors cursor-pointer"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }
