@@ -9,14 +9,14 @@ export default function BearcatBio({ activePage, onNavigate }) {
           {/* Header */}
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-6">
             <h1 className="text-[#C8102E] text-3xl md:text-4xl font-bold">Bearcat Bio</h1>
-            <button className="bg-[#C8102E] hover:bg-[#9e0b23] text-white px-5 py-3 rounded text-sm md:text-base font-semibold transition-colors">
+            {/* <button className="w-full md:w-auto bg-[#C8102E] hover:bg-[#9e0b23] text-white px-5 py-3 rounded text-sm md:text-base font-semibold transition-colors">
               Update General Information
-            </button>
+            </button> */}
           </div>
 
           {/* General Information Section */}
-          <section className="bg-white border border-gray-200 rounded p-8 mb-6">
-            <h2 className="bg-gray-100 text-lg md:text-xl font-semibold px-5 py-3 -mx-8 -mt-8 mb-5">General Information</h2>
+          <section className="mb-6 rounded border border-gray-200 bg-white p-4 sm:p-8">
+            <h2 className="-mx-4 -mt-4 mb-5 bg-gray-100 px-5 py-3 text-lg font-semibold sm:-mx-8 sm:-mt-8 md:text-xl">General Information</h2>
             <p className="text-sm md:text-base text-[#C8102E] mb-5">Updates may take general minutes to display.</p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -140,7 +140,7 @@ export default function BearcatBio({ activePage, onNavigate }) {
 
             <h3 className="text-[#C8102E] font-bold mb-4">Business Analytics</h3>
 
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label className="text-[13px] font-semibold mb-1 block">Start Term</label>
                 <p className="text-[13px] text-gray-700">Fall Semester 2026</p>
@@ -157,7 +157,7 @@ export default function BearcatBio({ activePage, onNavigate }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 mt-6">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label className="text-[13px] font-semibold mb-1 block">Academic Level</label>
                 <p className="text-[13px] text-gray-700">Undergraduate</p>
@@ -174,11 +174,11 @@ export default function BearcatBio({ activePage, onNavigate }) {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-8">
-              <button className="bg-[#C8102E] hover:bg-[#9e0b23] text-white px-4 py-2 rounded text-sm font-semibold transition-colors">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button className="w-full sm:w-auto bg-[#C8102E] hover:bg-[#9e0b23] text-white px-4 py-2 rounded text-sm font-semibold transition-colors">
                 Enrollment Verification
               </button>
-              <button className="bg-[#C8102E] hover:bg-[#9e0b23] text-white px-4 py-2 rounded text-sm font-semibold transition-colors">
+              <button className="w-full sm:w-auto bg-[#C8102E] hover:bg-[#9e0b23] text-white px-4 py-2 rounded text-sm font-semibold transition-colors">
                 Request Change of Program/Major
               </button>
             </div>

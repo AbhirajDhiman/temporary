@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PageShell from "./PageShell";
+import SemesterDropdown from "../components/SemesterDropdown";
 
 const FINANCES = [
   { amount: "$15,055.00", label: "Estimated Semester Tuition and Fees" },
@@ -8,28 +9,23 @@ const FINANCES = [
   { amount: "$2,760.00", label: "Estimated Semester On Campus Food" },
 ];
 
+const SEMESTER_OPTIONS = [
+  "Fall Semester 2026",
+  "Spring Semester 2026",
+  "Summer Semester 2026",
+];
+
 function FinancesCard() {
   const [semester, setSemester] = useState("Fall Semester 2026");
 
   return (
-    <section className="bg-white border border-gray-200 rounded p-6 min-h-[300px]">
+    <section className="bg-white border border-gray-200 rounded p-4 sm:p-6 min-h-[300px]">
       {/* Header row */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-[#C8102E] text-[22px] font-bold">My Finances</h2>
 
         {/* Semester dropdown */}
-        <div className="relative">
-          <select
-            value={semester}
-            onChange={(e) => setSemester(e.target.value)}
-            className="appearance-none border border-gray-300 rounded px-3 py-1.5 pr-8 text-[13px] text-gray-700 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#C8102E]"
-          >
-            <option>Fall Semester 2026</option>
-            <option>Spring Semester 2026</option>
-            <option>Summer Semester 2026</option>
-          </select>
-          <i className="fa fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 text-[11px] pointer-events-none" />
-        </div>
+        <SemesterDropdown value={semester} onChange={setSemester} options={SEMESTER_OPTIONS} />
       </div>
 
       {/* Dollar icon */}
@@ -50,13 +46,13 @@ function FinancesCard() {
       </div>
 
       {/* Action buttons */}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {[ "View Itemized Bill", "View Financial Aid", "Scholarship Search" ].map((label) => (
           <button
             key={label}
             type="button"
             onClick={() => alert(`Action: "${label}"`)}
-            className="rounded-lg bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9e0b23]"
+            className="w-full sm:w-auto rounded-lg bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#9e0b23]"
           >
             {label}
           </button>

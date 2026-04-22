@@ -18,13 +18,9 @@ export const SIDE_NAV = [
 ══════════════════════════════════════════════ */
 export function TopBar() {
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between bg-[#1a1a1a] text-white h-11 px-4">
-      <div className="flex items-center gap-2.5">
-        <span className="text-[15px] font-semibold tracking-wide">Bearcat Portal</span>
-      </div>
-      <div className="flex items-center gap-3.5">
-        <i className="fa fa-user-circle text-gray-400 text-lg cursor-pointer hover:text-white transition-colors" />
-        <i className="fa fa-bars text-gray-400 text-lg cursor-pointer hover:text-white transition-colors" />
+    <header className="sticky top-0 z-50 flex h-12 items-center justify-between bg-[#1a1a1a] px-3 text-white md:h-11 md:px-4">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <span className="truncate text-[14px] font-semibold tracking-wide md:text-[15px]">Bearcat Portal</span>
       </div>
     </header>
   );
@@ -56,14 +52,15 @@ export function SuccessBanner({ onClose, visible }) {
 ══════════════════════════════════════════════ */
 export function SecondaryNav({ activePage, onNavigate }) {
   return (
-    <nav className="flex items-center bg-[#C8102E] text-white h-[42px] px-4 gap-8">
-      <span className="text-[13px] font-semibold whitespace-nowrap">Welcome Sakshar Pruthi!</span>
-      <ul className="flex flex-1 gap-0.5">
+    <nav className="bg-[#C8102E] px-3 py-2 text-white md:h-[42px] md:px-4 md:py-0">
+      <div className="flex items-center gap-3 md:h-[42px]">
+      <span className="hidden whitespace-nowrap text-[13px] font-semibold md:block">Welcome Sakshar Pruthi!</span>
+      <ul className="flex flex-1 gap-0.5 overflow-x-auto">
         {NAV_LINKS.map((link) => (
           <li key={link}>
             <button
               onClick={() => onNavigate(link)}
-              className={`text-white text-[13px] px-3 h-[42px] flex items-center border-b-[3px] transition-all cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0
+              className={`flex h-9 items-center whitespace-nowrap border-b-[3px] border-l-0 border-r-0 border-t-0 bg-transparent px-3 text-[12px] text-white transition-all cursor-pointer md:h-[42px] md:text-[13px]
                 ${activePage === link
                   ? "bg-black/15 border-b-white"
                   : "border-b-transparent hover:bg-black/15 hover:border-b-white"
@@ -74,10 +71,6 @@ export function SecondaryNav({ activePage, onNavigate }) {
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-3.5 text-white/85">
-        {["fa-envelope", "fa-shield-alt", "fa-comment", "fa-book", "fa-bell"].map((ic) => (
-          <i key={ic} className={`fa ${ic} text-base cursor-pointer hover:text-white`} />
-        ))}
       </div>
     </nav>
   );
@@ -88,7 +81,7 @@ export function SecondaryNav({ activePage, onNavigate }) {
 ══════════════════════════════════════════════ */
 export function Sidebar({ activePage, onNavigate }) {
   return (
-    <aside className="bg-white border-r border-gray-200 min-h-full pb-5 w-[220px] flex-shrink-0">
+    <aside className="hidden w-[220px] flex-shrink-0 min-h-full border-r border-gray-200 bg-white pb-5 md:block">
       {/* Profile card */}
       <div className="flex gap-3 p-4 border-b border-gray-200">
         <div className="flex-shrink-0">
@@ -152,9 +145,30 @@ export default function PageShell({ activePage, onNavigate, children }) {
       <SuccessBanner visible={bannerVisible} onClose={() => setBannerVisible(false)} />
       <SecondaryNav activePage={activePage} onNavigate={onNavigate} />
 
+      <div className="md:hidden border-b border-gray-200 bg-white px-2 py-2">
+        <div className="flex gap-2 overflow-x-auto">
+          {SIDE_NAV.map(({ label }) => {
+            const isActive = activePage === label;
+            return (
+              <button
+                key={label}
+                onClick={() => onNavigate(label)}
+                className={`rounded-full px-3 py-1.5 text-xs whitespace-nowrap transition-colors ${
+                  isActive
+                    ? "bg-[#C8102E] text-white"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="flex flex-1 items-start">
         <Sidebar activePage={activePage} onNavigate={onNavigate} />
-        <main className="flex-1 p-4 min-w-0">
+        <main className="min-w-0 flex-1 p-3 md:p-4">
           {children}
         </main>
       </div>

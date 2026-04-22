@@ -1,0 +1,320 @@
+.auth-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, #2d2d2d, #000 48%);
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.materialContainer {
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+}
+
+.box {
+  position: relative;
+  top: 0;
+  opacity: 1;
+  padding: 60px 50px 40px 50px;
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+  transform: scale(1);
+  z-index: 5;
+  transition: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.box.back {
+  transform: scale(0.95);
+  top: -20px;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+.box::before {
+  content: "";
+  width: 100%;
+  height: 30px;
+  border-radius: 10px;
+  position: absolute;
+  top: -10px;
+  background: rgba(255, 255, 255, 0.6);
+  left: 0;
+  transform: scale(0.95);
+  z-index: -1;
+}
+
+.title {
+  width: 100%;
+  line-height: 46px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ed2553;
+  position: relative;
+}
+
+.title::before {
+  content: "";
+  width: 5px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: -50px;
+  background: #ed2553;
+}
+
+.input,
+.button {
+  margin-top: 24px;
+  position: relative;
+}
+
+.input {
+  height: 70px;
+}
+
+.input input {
+  width: 100%;
+  height: 60px;
+  padding-top: 15px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: transparent;
+  font-size: 22px;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 300;
+}
+
+.input input:focus {
+  outline: none;
+  border-bottom-color: transparent;
+}
+
+.input label {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  cursor: text;
+  line-height: 24px;
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, 0.8);
+  transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input:focus-within label,
+.input label.raised {
+  top: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.input .spin {
+  background: #ed2553;
+  z-index: 4;
+  width: 0;
+  height: 2px;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input:focus-within .spin {
+  width: 100%;
+}
+
+.button {
+  margin: 32px 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.button button {
+  width: 100%;
+  line-height: 64px;
+  background-color: #fff;
+  color: #ed2553;
+  border: none;
+  font-weight: 900;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button.login {
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.button.login button {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.button.login button:hover {
+  color: #ed2553;
+  border-color: #ed2553;
+}
+
+.pass-forgot {
+  width: 100%;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pass-forgot:hover {
+  color: #ed2553;
+}
+
+.auth-message {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.auth-error {
+  color: #d91e18;
+}
+
+.auth-success {
+  color: #126e3a;
+}
+
+.overbox {
+  width: 100%;
+  min-height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  padding: 60px 50px 40px 50px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.overbox .title,
+.overbox .button,
+.overbox .input {
+  z-index: 10;
+  position: relative;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 300ms ease;
+}
+
+.overbox .title::before {
+  background: #fff;
+}
+
+.overbox .input input,
+.overbox .input label {
+  color: #fff;
+}
+
+.overbox .input input {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.overbox .input .spin {
+  background: #fff;
+}
+
+.material-button.alt-2 {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #ed2553;
+  position: absolute;
+  top: 40px;
+  right: -70px;
+  cursor: pointer;
+  z-index: 100;
+  border: none;
+  transition: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: all;
+}
+
+.material-button .shape {
+  position: absolute;
+  inset: 0;
+}
+
+.material-button .shape::before,
+.material-button .shape::after {
+  content: "";
+  background: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.material-button .shape::before {
+  width: 25px;
+  height: 4px;
+}
+
+.material-button .shape::after {
+  height: 25px;
+  width: 4px;
+}
+
+.material-button.active {
+  top: 50%;
+  right: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(50%, -50%);
+}
+
+.material-button.active .shape::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.material-button.active + .title,
+.material-button.active ~ form .input,
+.material-button.active ~ form .button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.material-button.active ~ form {
+  pointer-events: all;
+}
+
+@media (max-width: 540px) {
+  .box,
+  .overbox {
+    padding: 42px 26px 28px 26px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .title::before {
+    left: -24px;
+  }
+
+  .material-button.alt-2 {
+    top: 16px;
+    right: -50px;
+    width: 108px;
+    height: 108px;
+  }
+}
